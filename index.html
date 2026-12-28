@@ -1,0 +1,77 @@
+<!DOCTYPE html><html lang="si"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DARK CASE 002 | අවසන් රාත්‍රිය</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+Sinhala:wght@500;800&family=Noto+Sans+Sinhala&display=swap');
+:root{--bg:#080b12;--panel:#111827;--panel2:#171f30;--line:#29364a;--gold:#d9ad62;--muted:#9aa8ba;--text:#edf2f7;--red:#d87979;--green:#7bc7a4}
+*{box-sizing:border-box}body{margin:0 auto;max-width:1120px;padding:22px;background:radial-gradient(ellipse at 50% -20%,#253047 0%,var(--bg) 55%);color:var(--text);font:15px/1.8 'Noto Sans Sinhala',sans-serif}
+h1,h2,h3{font-family:'Noto Serif Sinhala',serif;margin:.35em 0;line-height:1.5}h1{font-size:clamp(25px,4vw,38px);color:var(--gold)}h2{font-size:23px}h3{font-size:18px}
+header{padding:22px;border:1px solid #39445a;border-radius:18px;background:linear-gradient(120deg,#172235,#101522 70%);box-shadow:0 16px 50px #0005;margin-bottom:18px}
+.eyebrow{font:700 11px/1.5 Arial,sans-serif;letter-spacing:2px;color:var(--gold)}.subtitle{color:var(--muted);margin:4px 0 0}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px}.stat{padding:10px 12px;background:#0b1220;border:1px solid var(--line);border-radius:12px}.stat b{display:block;color:var(--gold);font-size:19px}
+nav{display:flex;gap:7px;flex-wrap:wrap;margin:14px 0 18px}button,select,textarea{font:inherit;color:inherit;background:#182235;border:1px solid #34435a;border-radius:10px;padding:9px 13px;margin:4px 4px 4px 0;max-width:100%}
+button{cursor:pointer;transition:.18s ease}button:hover{border-color:var(--gold);transform:translateY(-1px)}button:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+button.on,.primary{background:#49391f;border-color:var(--gold);color:#ffe4b3}.danger{border-color:#704044;color:#ffb7b7}.smallbtn{padding:5px 9px;font-size:13px}
+textarea{width:100%;min-height:110px;resize:vertical}.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:13px}.c,.n{background:linear-gradient(145deg,#151e2d,#101724);border:1px solid var(--line);border-radius:15px;padding:15px;min-width:0}.n{margin:12px 0;border-left:3px solid var(--gold);border-radius:8px 13px 13px 8px}.muted,small{color:var(--muted)}.tag{display:inline-block;border:1px solid #46536a;border-radius:99px;padding:2px 9px;color:#c6d2e1;font-size:12px;margin:2px}
+.progress{height:7px;background:#263247;border-radius:9px;overflow:hidden;margin-top:10px}.progress span{display:block;height:100%;background:linear-gradient(90deg,#a77a37,var(--gold));width:0;transition:width .25s}
+img{width:100%;border-radius:10px;cursor:zoom-in;max-height:220px;object-fit:cover}#hero{max-height:310px}#z{position:fixed;inset:0;background:#000e;display:none;place-items:center;z-index:10;padding:20px}#z img{width:min(900px,95%);max-height:90vh;object-fit:contain}
+.timeline li{padding:8px;margin:6px 0;background:#111b2a;border:1px solid var(--line);border-radius:9px}.timeline li span{color:var(--gold);font-weight:bold;margin-right:8px}
+footer{color:var(--muted);font-size:12px;text-align:center;padding:25px 5px}
+@media(max-width:600px){body{padding:12px}.stats{grid-template-columns:repeat(3,minmax(0,1fr))}.stat{padding:8px}.stat b{font-size:16px}nav button{flex:1 1 42%}}
+</style></head><body>
+<header><div class="eyebrow">DARK CASE FILES / INVESTIGATION SERIES</div><h1>DARK CASE 002: අවසන් රාත්‍රිය</h1><p class="subtitle">CASE NO. 002 · නුවරඑළිය ආසන්න පැරණි මන්දිරය · දෙසැම්බර් 18</p>
+<div class="stats"><div class="stat"><small>සොයාගත් සාක්ෂි</small><b id="statEvidence">0 / 8</b></div><div class="stat"><small>විමසූ සැකකරුවන්</small><b id="statSuspects">0 / 5</b></div><div class="stat"><small>ඉඟි භාවිතය</small><b id="statHints">0</b></div></div><div class="progress"><span id="progressBar"></span></div></header>
+<nav id="nav" aria-label="පරීක්ෂණ කොටස්"></nav><main id="m"></main><footer>DARK CASES · CASE 002 · ඔබේ ප්‍රගතිය මෙම උපාංගයේ ස්වයංක්‍රීයව සුරැකේ.</footer>
+<div id="z" onclick="this.style.display='none'"><img alt="විශාල කළ සාක්ෂි ඡායාරූපය"></div>
+<script>
+const E=[ /* නම, ස්ථානය, විස්තරය, අවශ්‍ය ප්‍රකාශය */
+['අතුරුදන් වූ ලියවිල්ල','කාර්යාලය','උදුන පිටුපස හැංගූ ලියවිල්ල: “සමන් පෙරේරාගේ කොටස් ඔහුගේ පවුලට නැවත පැවරීම.” අත්සන් කර ඇත.',3],
+['පැරණි ඡායාරූපය','පුස්තකාලය','2006 ඡායාරූපයක්. වික්‍රමසිංහ ළඟ සිටින පුද්ගලයා පිටුපස “සමන්, මගේ හවුල්කරු” යනුවෙන් ලියා ඇත.'],
+['ඔරලෝසුව','කාර්යාලය','බිම වැටී 10.58ට නැවතී ඇත. විදුලිය විසන්ධි වූයේ ඊට පසුව, 11.10ට.'],
+['පැරණි ගිණුම් පොත','පුස්තකාලය','2006: සමන්ගේ 50% කොටස් ගෙවීමක් නොමැතිව මාරු කර ඇත. මෑත පිටුවල රවීන් ගත් මුදල් ද ඇත.'],
+['දුරකථන සටහන්','කාර්යාලය','10.50ට කාර්යාල දුරකථනයෙන් දිනේෂ්ට තත්පර 20ක ඇමතුමක්.'],
+['පෞද්ගලික දිනපොත','නිදන කාමරය','“සමන්ට කළ වරද අද නිවැරදි කරනවා. ඔහුගේ පුතා මා ළඟම ඉන්නවා. අද ඔහුට කියනවා.”',1],
+['නීතිමය ලේඛන','කාර්යාලය','දේපළ ලේඛන දෙකක් එකිනෙකට නොගැළපේ. නව පිටපතේ කොටසක් තුන්වන පාර්ශවයකට වෙන් කර ඇත.'],
+['ආරක්ෂක සටහන්','මුරකුටිය','රාත්‍රියේ කිසිවෙකු මන්දිරයෙන් පිටව නැත. 10.36 කවිඳු කාර්යාල අංශයට ඇතුළු විය. 11.12 ඔහු පසුපස පඩිපෙළෙන් එයි.']];
+const S=[ /* නම, ප්‍රශ්න, බිඳින සාක්ෂිය, පිළිතුර */
+['රවීන් (පුතා)',[['පියා සමඟ ආරවුලක්?','“ව්‍යාපාරය ගැන ප්‍රශ්නයක් තිබුණා. හානියක් කරන්න හිතුවේ නැහැ.”'],['10.30ට කොහේද?','“මගේ කාමරයේ. මට කිසිවක් ඇහුණේ නැහැ.”']],3,'“හරි, මම ව්‍යාපාරයෙන් සල්ලි ගත්තා. ඒකට තමයි රණ්ඩු වුණේ. ඒත් මම කාර්යාලයට ගියේ නැහැ.”'],
+['නදීකා (බිරිඳ)',[['ඔහු කලබලයෙන්ද?','“කවදාවත් නොකියපු දෙයක් කියනවා කිව්වා.”'],['උඩුමහලට ගියේ ඇයි?','“හිසරදයක් නිසා.”']],6,'“නව ලේඛනය ගැන මම කලින් දැනගෙන හිටියා. ඔහු දිනපොතේ හැමදේම ලියනවා. ඒක ඇඳ ළඟ ලාච්චුවේ.”'],
+['කවිඳු (ලේකම්)',[['අවසන් වරට කතා කළේ?','“9.50ට විතර. පරණ ලිපිගොනුවක් ඉල්ලුවා.”'],['10.30න් පසු කාර්යාලයට ගියාද?','“නැහැ. මම 10.15ට එතැනින් ඉවත් වුණා.”']],7,'“...ඔව්, මම ආපහු ගියා. ලිපිගොනුවක් දෙන්න විතරයි.” ඔහුගේ හඬ වෙව්ලයි.'],
+['දිනේෂ් (නීතිඥ)',[['ලියවිලි දුන්නාද?','“දේපළ ලියවිලි කිහිපයක් දුන්නා.”'],['අතුරුදන් ලියවිල්ල ගැන?','“කිසිම අදහසක් නැහැ.”']],4,'“10.50ට ඔහු කතා කළා: ‘කොල්ලා ආවා’ කිව්වා. කොටස් පැවරීමේ පිටපත උදුන පිටුපස තියන පුරුද්දක් ඔහුට තිබුණා.”'],
+['මාලනී (සේවිකාව)',[['කාර්යාලයට ගියේ කවදාද?','“11.47ට, තේ එකක් අරගෙන.”'],['කෙනෙක් දැක්කාද?','“10.40ට කෙනෙක් ඇතුළට යනවා දැක්කා. කවුද කියන්න බැහැ.”']],1,'“ඒ සමන් මහත්තයා! ලේකම් කොල්ලාගේ ඇස් හරියටම එයාගේ වගේ. 10.40ට මම දැක්කේත් කවිඳුව.”']];
+const L={'1+3':'හවුල්කරු සමන් සහ ඔහුට අහිමි වූ කොටස් සම්බන්ධ වේ.','3+6':'පැරණි ගනුදෙනුව නිසා නීතිමය ලේඛන නොගැළපේ.','4+7':'10.50ට වික්‍රමසිංහ ජීවත්ව සිටියා. ඒ වෙලාවේ කවිඳු කාර්යාල අංශයේ.','0+5':'ලියවිල්ලේ අරමුණ: අසාධාරණය නිවැරදි කිරීම.','1+5':'අවුරුදු 20ක රහස: සමන්ගේ පුතා මේ ගෙදරමයි.'};
+const T=['රවීන් සහ පියා අතර වචන හුවමාරුව','නදීකා උඩුමහලට යයි','වික්‍රමසිංහ කාර්යාලයට යයි','දිනේෂ්ට දුරකථන ඇමතුම','ඔරලෝසුව නතර වේ','විදුලිය විසන්ධි වේ','මාලනී මළසිරුර සොයාගනී'];
+const H={නිවේදනය:['හැම කෙනෙකුටම හේතුවක් තියෙන්න පුලුවන්.','මුලින් ස්ථාන පරීක්ෂා කරන්න.'],පරීක්ෂාව:['සමහර සාක්ෂි පෙනෙන්නේ ප්‍රශ්න කළාට පසුවයි.','නදීකා සහ දිනේෂ්ව සාක්ෂි පෙන්වා ප්‍රශ්න කරන්න.'],ප්‍රශ්න:['කාගේ කතාවද වේලාවක් ගැන කියන්නේ?','ගිණුම් පොත, නීති ලේඛන, දුරකථන සටහන්, ඡායාරූපය, ආරක්ෂක සටහන් පෙන්වන්න.'],පුවරුව:['අවුරුදු 20ක් පරණ දේවල් එකට බලන්න.','ඡායාරූපය + ගිණුම් පොත; ලියවිල්ල + දිනපොත.'],කාලරේඛාව:['ඔරලෝසුව සහ විදුලිය ගැන බලන්න.','ඇමතුම 10.50, ඔරලෝසුව 10.58, විදුලිය 11.10.'],චෝදනාව:['කවුද බොරු කිව්වේ?','ආරක්ෂක සටහන් එක්ක ප්‍රකාශ සසඳන්න.']};
+const blank=()=>({p:'නිවේදනය',f:[],a:[],c:[],l:[],t:[],h:{},pick:[],v:{},notes:''});
+let s=blank();try{s={...s,...JSON.parse(localStorage.getItem('dc2'))}}catch(e){}
+const pic=(n,a)=>`<img class="ph" alt="${a}" src="images/${n}.jpg" onerror="this.onerror=null;this.src='images/${n}.svg'">`;
+const opts=(list,v)=>'<option value="">තෝරන්න...</option>'+list.map(([k,n])=>`<option value="${k}" ${String(k)===String(v)?'selected':''}>${n}</option>`).join('');
+const found=()=>s.f.map(i=>[i,E[i][0]]);
+let msg='';
+function go(p){s.p=p;msg='';draw()}
+function find(i){const r=E[i][3];if(r!==undefined&&!s.c.includes(r))msg='යමක් හැංගිලා. පළමුව '+S[r][0]+'ගෙන් සාක්ෂියක් පෙන්වා තොරතුරු ගන්න.';else{s.f.push(i);msg=''}draw()}
+function ask(k){if(!s.a.includes(k))s.a.push(k);draw()}
+function confront(i,v){if(v==='')return;if(+v===S[i][2]){s.c.push(i);msg=''}else msg=S[i][0]+': “ඒකෙන් මට කියන්න දෙයක් නැහැ.”';draw()}
+function pick(i){const p=s.pick;p.includes(i)?p.splice(p.indexOf(i),1):p.push(i);if(p.length===2){const k=p.sort((a,b)=>a-b).join('+');if(L[k]){if(!s.l.includes(k))s.l.push(k);msg='✓ '+L[k]}else msg='✗ මේ දෙක අතර තහවුරු කළ හැකි සම්බන්ධයක් නැහැ. වැරදි මගක් විය හැකියි.';s.pick=[]}draw()}
+function time(i){if(i==='reset')s.t=[];else if(typeof i==='string'&&i.startsWith('up:')){const n=+i.slice(3);if(n>0)[s.t[n-1],s.t[n]]=[s.t[n],s.t[n-1]]}else if(typeof i==='string'&&i.startsWith('down:')){const n=+i.slice(5);if(n<s.t.length-1)[s.t[n+1],s.t[n]]=[s.t[n],s.t[n+1]]}else if(i>=0&&!s.t.includes(i))s.t.push(i);draw()}
+function hint(){s.h[s.p]=(s.h[s.p]||0)+1;draw()}
+function reset(){s=blank();msg='';draw()}
+function accuse(){const v=s.v;if(![0,1,3,5,7].every(i=>s.f.includes(i))||!s.c.includes(4)||!s.c.includes(2)){msg='චෝදනාවට සාක්ෂි මදි. ඡායාරූපය, ගිණුම් පොත, දිනපොත, ආරක්ෂක සටහන්, ලියවිල්ල සොයා මාලනී සහ කවිඳුව සාක්ෂි සමඟ ප්‍රශ්න කරන්න.';return draw()}
+if(!v.k||!v.m||!v.e){msg='තුනම තෝරන්න.';return draw()}s.done=true;draw()}
+function report(){const v=s.v,k=v.k==='2',m=v.m==='0',time15=s.t.join()==='0,1,2,3,4,5,6'?15:0,used=Object.values(s.h).reduce((a,b)=>a+b,0);
+const score=Math.max(0,(k?30:0)+(m?20:0)+Math.round(s.f.length*2.5)+time15+s.c.length*3-used*2);
+const end=!k?'ENDING C: නඩුව විසඳුණේ නැහැ':m&&v.e==='7'&&s.l.includes('1+3')&&s.l.includes('0+5')?'ENDING A: පරිපූර්ණ රහස් පරීක්ෂක':'ENDING B: සැඟවුණු සත්‍යය';
+return `<div class="n"><span class="tag">CASE 002 · අවසන් වාර්තාව</span><h2>${end}</h2><p>ලකුණු: <b>${score}/100</b> (ඉඟි ${used}ක්)</p><p>සාක්ෂි එකතු කළේ: ${s.f.length}/8 · ප්‍රකාශ බිඳ දැමුවේ: ${s.c.length}/5 · සාක්ෂි සම්බන්ධතා: ${s.l.length}</p>${k?`<p>සමන් පෙරේරාගේ පුතා කවිඳු, පියාට වූ අසාධාරණය සොයා මේ ගෙදරට ආවා. 10.36ට ඔහු ආපසු කාර්යාලයට ගියා. 10.50න් පසු ඇති වූ ගැටුමෙන් වික්‍රමසිංහ මිය ගියා.</p>${m?'<p>නමුත් වික්‍රමසිංහ එදා රෑ හෙළි කරන්න හැදුවේ ඒ අසාධාරණයමයි. කොටස් ආපසු දෙන ලියවිල්ල අත්සන් කරලා තිබුණා.</p><h3>කවිඳු ආවේ සත්‍යය හොයන්නද, පළිගන්නද?</h3>':'<p>ඒත් අතීතයේ සම්පූර්ණ සත්‍යය තවම හෙළි වී නැත.</p>'}`:'<p>ඔබ චෝදනා කළ පුද්ගලයාට එරෙහිව සාක්ෂි දාමයක් නැහැ.</p>'}<button onclick="s.done=false;draw()">නැවත සිතා බලන්න</button><button onclick="reset()">මුල සිට</button></div>`}
+const V={
+නිවේදනය:()=>`${pic('house','මන්දිරය').replace('class="ph"','class="ph" id="hero"')}<div class="n">“අද රාත්‍රියේ මම අවුරුදු විස්සක් තිස්සේ සඟවාගෙන හිටපු දෙයක් හෙළි කරනවා.”</div><p>දෙසැම්බර් 18, නුවරඑළිය ආසන්න පැරණි මන්දිරයක්. රාත්‍රී භෝජනයේදී එසේ කී ව්‍යාපාරික වික්‍රමසිංහ, 11.47ට කාර්යාලයේ මියගොස් සිටිනු හමුවිය. ඔබ ප්‍රධාන රහස් පරීක්ෂකයා. සැකකරුවන් පස්දෙනයි.</p><button onclick="go('පරීක්ෂාව')">පරීක්ෂණය අරඹන්න</button>`,
+පරීක්ෂාව:()=>`<div class="n">ස්ථාන පරීක්ෂා කර සාක්ෂි එකතු කරන්න. සමහර සාක්ෂි විවෘත කිරීමට පෙර අදාළ පුද්ගලයෙකුගෙන් තොරතුරු ලබාගත යුතුයි.</div>`+[...new Set(E.map(e=>e[1]))].map(p=>`<h2>${p}</h2><div class="g">${E.map((e,i)=>e[1]!==p?'':s.f.includes(i)?`<div class="c"><span class="tag">සාක්ෂිය #${String(i+1).padStart(2,'0')}</span>${pic('e'+(i+1),e[0])}<h3>${e[0]}</h3><p>${e[2]}</p><span class="tag">සොයාගෙන ඇත</span></div>`:`<div class="c"><span class="tag">තවම පරීක්ෂා කර නැත</span><h3>${e[0]}</h3><p class="muted">මෙම ස්ථානයේ සැඟවුණු තොරතුරක් තිබිය හැකිය.</p><button class="primary" onclick="find(${i})">ස්ථානය පරීක්ෂා කරන්න</button></div>`).join('')}</div>`).join(''),
+ප්‍රශ්න:()=>`<div class="g">${S.map((x,i)=>`<div class="c">${pic('s'+i,x[0])}<h3>${x[0]}</h3>${x[1].map((q,j)=>`<button onclick="ask('${i}-${j}')">${q[0]}</button>${s.a.includes(i+'-'+j)?`<div class="n">${q[1]}</div>`:''}`).join('')}${s.c.includes(i)?`<div class="n">⚡ ${x[3]}</div>`:`<select aria-label="සාක්ෂියක් පෙන්වන්න" onchange="confront(${i},this.value)">${opts(found())}</select><small>සාක්ෂියක් පෙන්වන්න</small>`}</div>`).join('')}</div>`,
+පුවරුව:()=>`<p>සාක්ෂි දෙකක් තෝරා සම්බන්ධ කරන්න.</p>${found().map(([i,n])=>`<button class="${s.pick.includes(i)?'on':''}" onclick="pick(${i})">${n}</button>`).join('')||'තවම සාක්ෂි නැත.'}${s.l.map(k=>`<div class="n">${k.split('+').map(i=>E[i][0]).join(' ↔ ')}: ${L[k]}</div>`).join('')}`,
+කාලරේඛාව:()=>`<p>පහත සිදුවීම් සිදුවූ අනුපිළිවෙළට එකතු කරන්න. එකතු කළ පසු ඉහළට/පහළට ගෙන ගොස් ඔබේ අනුමානය නිවැරදි කරගන්න.</p><div class="c"><b>තව එකතු කළ යුතු සිදුවීම්</b><div>${T.map((t,i)=>s.t.includes(i)?'':`<button onclick="time(${i})">${t}</button>`).join('')||'<span class="muted">සියලු සිදුවීම් එකතු කර ඇත.</span>'}</div></div><ol class="timeline">${s.t.map((i,n)=>`<li><span>${n+1}.</span>${T[i]} <button class="smallbtn" onclick="time('up:${n}')" ${n===0?'disabled':''}>↑</button><button class="smallbtn" onclick="time('down:${n}')" ${n===s.t.length-1?'disabled':''}>↓</button><button class="smallbtn danger" onclick="s.t.splice(${n},1);draw()">×</button></li>`).join('')}</ol>${s.t.length===7?`<div class="n">${s.t.join(',')==='0,1,2,3,4,5,6'?'✓ ඔබ තෝරාගත් සිදුවීම් පිළිවෙළ පරීක්ෂා කර ඇත.':'ඔබේ කාලරේඛාව නැවත පරීක්ෂා කරන්න. සිදුවීම් අතර වේලාවන් සහ ප්‍රකාශ සසඳන්න.'}</div>`:''}<button class="danger" onclick="time('reset')">කාලරේඛාව නැවත සකසන්න</button><h3>රහස් පරීක්ෂක සටහන්</h3><textarea rows="5" placeholder="ඔබේ නිරීක්ෂණ සහ සැක සටහන් කරන්න..." oninput="s.notes=this.value;save()">${esc(s.notes)}</textarea>`,
+චෝදනාව:()=>s.done?report():[['k','මිනීමරුවා කවුද?',S.map((x,i)=>[i,x[0]])],['m','අරමුණ කුමක්ද?',[[1,'ව්‍යාපාරයෙන් ගත් මුදල් සැඟවීම'],[0,'පියාට වූ පැරණි අසාධාරණයට පළිගැනීම'],[2,'නව දේපළ ලේඛනය නැවැත්වීම']]],['e','බොරුව බිඳින ප්‍රධාන සාක්ෂිය?',found()]].map(([k,q,o])=>`<h3>${q}</h3><select onchange="s.v.${k}=this.value;save()">${opts(o,s.v[k])}</select>`).join('')+'<p><button onclick="accuse()">චෝදනා කරන්න</button></p>'};
+function save(){try{localStorage.setItem('dc2',JSON.stringify(s))}catch(e){}}
+function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function stats(){const hints=Object.values(s.h).reduce((a,b)=>a+b,0);document.getElementById('statEvidence').textContent=s.f.length+' / 8';document.getElementById('statSuspects').textContent=s.c.length+' / 5';document.getElementById('statHints').textContent=hints;document.getElementById('progressBar').style.width=Math.round((s.f.length/8)*100)+'%'}
+function draw(){const n=s.h[s.p]||0;nav.innerHTML=Object.keys(V).map((p,i)=>`<button class="${p===s.p?'on':''}" onclick="go('${p}')">${['01','02','03','04','05','06'][i]} · ${p}</button>`).join('');
+m.innerHTML=`${msg?`<div class="n" role="status">${msg}</div>`:''}<section>${V[s.p]()}</section><hr>${H[s.p].slice(0,n).map(h=>`<div class="n">💡 ${h}</div>`).join('')}${n<2?`<button onclick="hint()">ඉඟියක් ලබාගන්න (${n}/2)</button>`:''}<p><small>මෙම නඩුවේ සාක්ෂි ${s.f.length}/8 · ප්‍රගතිය ස්වයංක්‍රීයව සුරැකේ.</small></p>`;save();stats()}
+document.onclick=e=>{if(e.target.className==='ph'){z.firstChild.src=e.target.src;z.style.display='grid'}};
+draw();
+</script></body></html>
